@@ -16,7 +16,7 @@ EPO 通过 OPS 接口开放了全球最全的专利数据，却一直没有官�
 ## 快速开始
 
 ```bash
-pip install .            # 克隆后安装（PyPI 发布在 ROADMAP 里）
+pip install epo-ops-cli  # 或从克隆目录安装: pip install .
 epo setup                # 粘贴一次免费申请的 Consumer Key/Secret
 epo search "txt=coffee" --n 5
 ```

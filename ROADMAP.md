@@ -32,8 +32,10 @@ Items marked ⭐ are good first issues.
 - **MCP server mode** (`epo mcp`): expose the CLI's capabilities over the
   Model Context Protocol so agents can call patent search as tools natively.
   This is the most significant differentiation opportunity.
-- **PyPI release automation**: publish `epo-ops-cli` to PyPI on tagged
-  releases via GitHub Actions.
+- ~~**PyPI release automation**~~ **done (v0.1.0 is live)**:
+  `.github/workflows/release.yml` publishes via Trusted Publishing
+  (`workflow_dispatch`, OIDC — no API token). Future releases: bump the
+  version, dispatch the workflow.
 - **Registry-quality CQL knowledge**: grow docs/CQL-FIELDS.md into the
   community's reference for what the OPS search index really supports.
 

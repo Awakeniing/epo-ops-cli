@@ -8,10 +8,8 @@ speaks JSON.
 [中文文档](README.zh-CN.md)
 
 [![CI](https://github.com/Awakeniing/epo-ops-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Awakeniing/epo-ops-cli/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-<!-- PyPI badge: enable after the first release to PyPI
 [![PyPI](https://img.shields.io/pypi/v/epo-ops-cli)](https://pypi.org/project/epo-ops-cli/)
--->
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 ## Why this exists
 
@@ -25,7 +23,7 @@ can of course just type the commands.
 ## Quickstart
 
 ```bash
-pip install .            # from a clone (PyPI release planned — see ROADMAP)
+pip install epo-ops-cli  # or: pip install . from a clone
 epo setup                # paste your free Consumer Key/Secret once
 epo search "txt=coffee" --n 5
 ```
