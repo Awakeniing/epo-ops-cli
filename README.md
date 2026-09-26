@@ -5,7 +5,7 @@ read claims, walk patent families, check legal events, watch your quota.
 Built-in guardrails keep bad queries from burning your quota; every command
 speaks JSON.
 
-[中文文档](README.zh-CN.md)
+[中文文档](README.zh-CN.md) · 国内镜像：[Gitee](https://gitee.com/research-society/epo-ops-cli)（synced with GitHub）
 
 [![CI](https://github.com/Awakeniing/epo-ops-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Awakeniing/epo-ops-cli/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/epo-ops-cli)](https://pypi.org/project/epo-ops-cli/)

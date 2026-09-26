@@ -4,7 +4,7 @@
 查同族、看法律事件、盯配额。内置防错护栏，不浪费你的配额；每条命令都支持
 JSON 输出。
 
-[English](README.md)
+[English](README.md) · 国内镜像：[Gitee](https://gitee.com/research-society/epo-ops-cli)（与 GitHub 同步）
 
 ## 为什么做这个
 
