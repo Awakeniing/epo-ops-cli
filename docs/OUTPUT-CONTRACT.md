@@ -48,7 +48,8 @@ unknown fields when parsing.
 
 `total` is the server-side hit count; `count` is the number of returned
 entries; `date` is the publication date when the server supplies one (may be
-empty).
+empty). Application and priority dates are not substitutes. The title prefers
+English and falls back to the first non-empty title.
 
 **citations** `epo citations <PN> --json`
 

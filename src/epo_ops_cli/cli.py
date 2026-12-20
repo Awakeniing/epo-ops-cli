@@ -71,11 +71,14 @@ def _parse_search_docs(xml_text):
     for e in ET.fromstring(xml_text).iter():
         if not e.tag.endswith("exchange-document"):
             continue
-        titles = [t for t in e.iter() if t.tag.endswith("invention-title") and t.text]
         title = ""
-        if titles:
-            en = next((t for t in titles if t.get("lang") == "en"), None)
-            title = (en or titles[0]).text
+        for el in e.iterfind(".//{*}invention-title"):
+            text = " ".join("".join(el.itertext()).split())
+            if text and el.get("lang") == "en":
+                title = text
+                break
+            if not title:
+                title = text
         abs_el = next((c for c in e if c.tag.endswith("abstract")), None)
         applicants = []
         seen = set()
@@ -91,13 +94,14 @@ def _parse_search_docs(xml_text):
         date = e.get("date") or ""
         if not date:
             # publication date lives in publication-reference/document-id/date
-            for el in e.iter():
-                if el.tag.endswith("date") and el.text and el.text.strip():
+            path = ".//{*}publication-reference/{*}document-id/{*}date"
+            for el in e.iterfind(path):
+                if el.text and el.text.strip():
                     date = el.text.strip()
                     break
         out.append({
             "publicationNumber": _pn(e),
-            "title": re_txt(title, 500) if title else "",
+            "title": title[:500],
             "abstract": re_txt("".join(abs_el.itertext()), 800) if abs_el is not None else "",
             "applicants": applicants,
             "date": date,
