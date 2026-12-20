@@ -109,19 +109,18 @@ def _parse_family(xml_text):
     """Extract family member publication numbers."""
     members = []
     for fm in ET.fromstring(xml_text).iter():
-        if not fm.tag.endswith("family-member"):
+        if fm.tag.split("}")[-1] != "family-member":
             continue
-        country = num = kind = ""
-        for el in fm.iter():
-            if el.tag.endswith("country") and el.text and not country:
-                country = el.text
-            elif el.tag.endswith("doc-number") and el.text and not num:
-                num = el.text
-            elif el.tag.endswith("kind") and el.text and not kind:
-                kind = el.text
-        pn = country + num + kind
-        if pn and pn not in members:
-            members.append(pn)
+        for doc in fm.iterfind("{*}publication-reference/{*}document-id"):
+            num = doc.findtext("{*}doc-number", "").strip()
+            if not num:
+                continue
+            country = doc.findtext("{*}country", "").strip()
+            kind = doc.findtext("{*}kind", "").strip()
+            pn = country + num + kind
+            if pn not in members:
+                members.append(pn)
+            break
     return members
 
 

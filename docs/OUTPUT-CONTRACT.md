@@ -85,6 +85,10 @@ an empty `abstract` string.
  "members": ["EP4741742A1", "WO2026043048A1"]}
 ```
 
+Each member contributes its first publication identifier with a non-empty
+document number. Application and priority references are ignored. Repeated
+publication numbers appear once, in response order.
+
 **legal** `epo legal <PN> --json`
 
 ```json
