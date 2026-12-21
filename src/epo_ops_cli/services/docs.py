@@ -22,7 +22,7 @@ class DocsService:
         for e in ET.fromstring(xml_text).iter():
             if e.tag.endswith("exchange-document"):
                 out.append({"pn": (e.get("country", "") + e.get("doc-number", "") + e.get("kind", "")),
-                            "has_abstract": any(c.tag.endswith("abstract") for c in e)})
+                            "has_abstract": e.find(".//{*}abstract") is not None})
         return out
 
     @staticmethod
@@ -74,7 +74,7 @@ class DocsService:
                     pn = e.get("country", "") + e.get("doc-number", "") + e.get("kind", "")
                     # abstract may sit directly under exchange-document or
                     # nested inside bibliographic-data depending on the variant
-                    ab = next((c for c in e.iter() if c.tag.endswith("abstract")), None)
+                    ab = e.find(".//{*}abstract")
                     res[pn] = "".join(ab.itertext()).strip() if ab is not None else ""
             time.sleep(1.0)
         return res

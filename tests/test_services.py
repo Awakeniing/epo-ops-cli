@@ -110,3 +110,23 @@ def test_abstracts_finds_nested_abstract(monkeypatch):
     c = StaticClient({"/abstract": NESTED_ABSTRACT_XML})
     res = DocsService(c).abstracts(["EP4066284A1"])
     assert res == {"EP4066284A1": "Nested abstract text."}
+
+
+def test_document_summary_reports_nested_abstract():
+    c = StaticClient({"/biblio": NESTED_ABSTRACT_XML})
+    result = DocsService(c).get("EP4066284A1", "biblio")
+    assert result["docs"] == [{"pn": "EP4066284A1", "has_abstract": True}]
+
+
+def test_ignore_other_abstract_tags(monkeypatch):
+    xml = CLAIMS_XML.replace("<claims>", "<non-abstract>Unrelated</non-abstract><claims>")
+    assert DocsService._docs(xml) == [{"pn": "EP4741742A1", "has_abstract": False}]
+    monkeypatch.setattr(docs_mod.time, "sleep", lambda s: None)
+    c = StaticClient({"/abstract": xml})
+    assert DocsService(c).abstracts(["EP4741742A1"]) == {"EP4741742A1": ""}
+
+
+def test_namespaced_abstract_without_children():
+    xml = ABSTRACT_XML.replace('<abstract lang="en"><p>A capsule for beverages.</p></abstract>',
+                               '<ops:abstract>Text only</ops:abstract>')
+    assert DocsService._docs(xml)[0]["has_abstract"] is True

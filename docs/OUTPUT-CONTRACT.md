@@ -67,7 +67,9 @@ empty).
 
 At most 20 numbers per call; numbers the server could not resolve are absent.
 Some documents have no abstract in the bulk response at all — they appear with
-an empty `abstract` string.
+an empty `abstract` string. The parser recognises an `abstract` element directly
+under the exchange document or nested in its bibliographic data, regardless
+of the namespace prefix.
 
 **claims / description** `epo claims <PN> --json`
 
