@@ -30,7 +30,9 @@ epo search "txt=coffee" --n 5
 
 Get free credentials at [developers.epo.org](https://developers.epo.org) →
 My Apps. Credentials are stored in `~/.epo/ops_config.json` and never leave
-your machine except to the EPO authentication endpoint.
+your machine except to the EPO authentication endpoint. To replace them, run
+`epo setup` again; the existing configuration stays in place until both new
+values have been entered.
 
 ## Commands
 

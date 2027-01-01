@@ -1,3 +1,4 @@
+import io
 import json
 
 import pytest
@@ -116,6 +117,36 @@ def env(monkeypatch, isolated_home, capsys):
         return code, captured.out, captured.err
 
     return run
+
+
+@pytest.fixture
+def existing_config(isolated_home, monkeypatch):
+    cfg = isolated_home / "ops_config.json"
+    cfg.write_text('{"consumer_key": "old-key", "consumer_secret": "old-secret"}\n',
+                   encoding="utf-8")
+    monkeypatch.setattr(cli_mod, "HOME_DIR", str(isolated_home))
+    monkeypatch.setattr(cli_mod, "HOME_CFG", str(cfg))
+    return cfg
+
+
+@pytest.mark.parametrize(("answers", "error"), [
+    ("new-key\n\n", SystemExit),
+    ("  \nnew-secret\n", SystemExit),
+    ("new-key\n", EOFError),
+])
+def test_incomplete_setup_preserves_existing_config(existing_config, monkeypatch, answers, error):
+    previous = existing_config.read_bytes()
+    monkeypatch.setattr("sys.stdin", io.StringIO(answers))
+    with pytest.raises(error):
+        cli.main(["setup"])
+    assert existing_config.read_bytes() == previous
+
+
+def test_setup_replaces_existing_config_with_complete_input(existing_config, monkeypatch):
+    monkeypatch.setattr("sys.stdin", io.StringIO("new-key\nnew-secret\n"))
+    cli.main(["setup"])
+    assert json.loads(existing_config.read_text(encoding="utf-8")) == {
+        "consumer_key": "new-key", "consumer_secret": "new-secret"}
 
 
 def test_search_json(env):

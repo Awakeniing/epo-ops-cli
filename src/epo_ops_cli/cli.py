@@ -38,8 +38,13 @@ def ensure_config():
     """Return a usable config path; interactively create one if missing."""
     if os.path.exists(HOME_CFG):
         return HOME_CFG
+    return _prompt_config()
+
+
+def _prompt_config():
+    """Prompt for a complete key and secret before replacing the config."""
     print("=" * 56)
-    print("First run: configure your EPO OPS credentials (once only)")
+    print("Configure your EPO OPS credentials")
     print("Get them from developers.epo.org -> My Apps:")
     print("  Consumer Key and Consumer Secret")
     print("=" * 56)
@@ -190,10 +195,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     if a.cmd == "setup":
-        if os.path.exists(HOME_CFG):
-            os.remove(HOME_CFG)
-            print("Cleared previous credentials, please re-enter:")
-        ensure_config()
+        _prompt_config()
         print('Done. Verify with: epo search "txt=coffee" --n 5')
         return
 
