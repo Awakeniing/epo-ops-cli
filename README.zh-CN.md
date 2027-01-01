@@ -23,6 +23,7 @@ epo search "txt=coffee" --n 5
 
 凭据在 [developers.epo.org](https://developers.epo.org) → My Apps 免费注册获取。
 凭据只存本机 `~/.epo/ops_config.json`，除登录接口外不会发往任何地方。
+如需更换凭据，请再次运行 `epo setup`。输入完整的新密钥对之前，原有配置保持不变。
 
 ## 命令一览
 
