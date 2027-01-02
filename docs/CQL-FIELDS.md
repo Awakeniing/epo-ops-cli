@@ -5,6 +5,11 @@ Reference Guide v1.3.20 (§4.2 index catalogue, §4.4 operators) — and every
 entry below has been exercised against the live service. This page records
 what actually works, which is not always what the catalogue claims.
 
+Local validation treats double-quoted text as a search term. For example,
+`ti="near field communication"` keeps the word `near` in the title, while
+`ti=coil NEAR pa=acme` still reports an unsupported operator. Close every
+quoted term before adding another field.
+
 ## Searchable fields
 
 | Field | Meaning | Notes |
