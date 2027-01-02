@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Local CQL validation now distinguishes quoted search text from fields
+  and operators, reports unclosed quotes and checks long field names.
+
 ## [0.1.0] — initial public release
 
 ### Added

@@ -90,9 +90,14 @@ def build(*parts):
 def validate(expr):
     """Validate a whole expression: rejects unknown fields and NEAR before sending."""
     import re
-    for m in re.finditer(r"(?<![\w/])([a-zA-Z]{2,5})\s*=", expr):
+    # Ignore field-like text and operator words inside quoted search terms.
+    # An escaped quote belongs to its term. Keep separators between tokens.
+    syntax = re.sub(r'"(?:[^"\\]|\\.)*"', ' ', expr)
+    if '"' in syntax:
+        raise UnverifiedParameterError("unterminated quoted search term")
+    for m in re.finditer(r"(?<![\w/])([a-zA-Z]+)\s*=", syntax):
         _field_check(m.group(1))
-    if re.search(r"\bNEAR\b", expr, re.I):
+    if re.search(r"\bNEAR\b", syntax, re.I):
         raise UnverifiedParameterError(
             "NEAR is not an official operator; use prox/distance<=N (guide 4.4.5)")
     return expr
